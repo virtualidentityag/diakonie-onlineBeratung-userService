@@ -3,6 +3,7 @@ package de.caritas.cob.userservice.api.helper;
 import de.caritas.cob.userservice.api.exception.httpresponses.BadRequestException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Locale;
 
 /**
  * Validates the optional registration redirect URL. A value is only accepted when it is an absolute
@@ -35,7 +36,8 @@ public final class RegistrationUrlValidator {
     if (host == null) {
       return false;
     }
-    host = host.toLowerCase();
+    // Locale.ROOT: e.g. a Turkish default locale would turn "I" into a dotless "ı"
+    host = host.toLowerCase(Locale.ROOT);
     return host.equals(ALLOWED_REGISTRATION_DOMAIN)
         || host.endsWith("." + ALLOWED_REGISTRATION_DOMAIN);
   }

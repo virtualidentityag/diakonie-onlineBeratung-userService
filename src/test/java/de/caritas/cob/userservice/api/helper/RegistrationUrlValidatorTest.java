@@ -4,10 +4,23 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import de.caritas.cob.userservice.api.exception.httpresponses.BadRequestException;
+import java.util.Locale;
 import org.junit.Test;
 
 /** unit tests for {@link RegistrationUrlValidator}. */
 public class RegistrationUrlValidatorTest {
+
+  @Test
+  public void isValid_Should_accept_When_uppercaseHostAndTurkishDefaultLocale() {
+    var defaultLocale = Locale.getDefault();
+    try {
+      // the Turkish locale lowercases "I" to a dotless "ı"
+      Locale.setDefault(new Locale("tr", "TR"));
+      assertTrue(RegistrationUrlValidator.isValid("HTTPS://WWW.DIAKONIE.ONLINEBERATUNG.NET/x"));
+    } finally {
+      Locale.setDefault(defaultLocale);
+    }
+  }
 
   @Test
   public void isValid_Should_accept_When_domainOrSubdomainOverHttps() {
