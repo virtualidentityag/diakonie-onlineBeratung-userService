@@ -11,11 +11,13 @@ public class RegistrationUrlValidatorTest {
 
   @Test
   public void isValid_Should_accept_When_domainOrSubdomainOverHttps() {
-    assertTrue(RegistrationUrlValidator.isValid("https://diakonie.de"));
-    assertTrue(RegistrationUrlValidator.isValid("https://diakonie.de/registration"));
+    assertTrue(RegistrationUrlValidator.isValid("https://diakonie.onlineberatung.net"));
     assertTrue(
-        RegistrationUrlValidator.isValid("https://beratung.diakonie.de/registration?aid=1739"));
-    assertTrue(RegistrationUrlValidator.isValid("HTTPS://WWW.DIAKONIE.DE/x"));
+        RegistrationUrlValidator.isValid("https://diakonie.onlineberatung.net/registration"));
+    assertTrue(
+        RegistrationUrlValidator.isValid(
+            "https://www.diakonie.onlineberatung.net/registration?aid=1739"));
+    assertTrue(RegistrationUrlValidator.isValid("HTTPS://WWW.DIAKONIE.ONLINEBERATUNG.NET/x"));
   }
 
   @Test
@@ -23,15 +25,19 @@ public class RegistrationUrlValidatorTest {
     var invalid =
         new String[] {
           // missing/other scheme
-          "diakonie.de",
-          "http://diakonie.de",
+          "diakonie.onlineberatung.net",
+          "http://diakonie.onlineberatung.net",
           // subdomain-suffix, prefix and path tricks
-          "https://diakonie.de.something-bad.com",
-          "https://something-bad-diakonie.de",
-          "https://something-bad.com/diakonie.de",
+          "https://diakonie.onlineberatung.net.something-bad.com",
+          "https://something-bad-diakonie.onlineberatung.net",
+          "https://something-bad.com/diakonie.onlineberatung.net",
           // user-info tricks
-          "https://diakonie.de@something-bad.com",
-          "https://diakonie.de:@something-bad.com",
+          "https://diakonie.onlineberatung.net@something-bad.com",
+          "https://diakonie.onlineberatung.net:@something-bad.com",
+          // other domains, incl. the parent domain and other tenants
+          "https://www.diakonie.de",
+          "https://onlineberatung.net",
+          "https://caritas.onlineberatung.net",
           // blank
           "",
           "   "
@@ -48,11 +54,11 @@ public class RegistrationUrlValidatorTest {
 
   @Test
   public void validate_Should_notThrow_When_valid() {
-    RegistrationUrlValidator.validate("https://diakonie.de/registration");
+    RegistrationUrlValidator.validate("https://diakonie.onlineberatung.net/registration");
   }
 
   @Test(expected = BadRequestException.class)
   public void validate_Should_throwBadRequest_When_invalid() {
-    RegistrationUrlValidator.validate("https://diakonie.de@something-bad.com");
+    RegistrationUrlValidator.validate("https://diakonie.onlineberatung.net@something-bad.com");
   }
 }

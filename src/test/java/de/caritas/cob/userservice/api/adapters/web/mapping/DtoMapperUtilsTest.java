@@ -13,13 +13,13 @@ class DtoMapperUtilsTest {
   void agencyResponseDtoOf_Should_mapRegistrationUrl() {
     var agencyDTO = new AgencyDTO();
     agencyDTO.setId(98L);
-    agencyDTO.setRegistrationUrl("https://www.diakonie.de/registration/agency");
+    agencyDTO.setRegistrationUrl("https://diakonie.onlineberatung.net/registration/agency");
 
     var result = dtoMapperUtils.agencyResponseDtoOf(agencyDTO);
 
     assertThat(result.getId()).isEqualTo(98L);
     assertThat(result.getRegistrationUrl())
-        .isEqualTo("https://www.diakonie.de/registration/agency");
+        .isEqualTo("https://diakonie.onlineberatung.net/registration/agency");
   }
 
   @Test

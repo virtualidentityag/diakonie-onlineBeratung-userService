@@ -27,7 +27,7 @@ public class RegistrationUrlServiceTest {
 
   private static final String CONSULTANT_ID = "aadc0ecf-c048-4bfc-857d-8c9b2e425500";
   private static final Long AGENCY_ID = 98L;
-  private static final String VALID_URL = "https://www.diakonie.de/registration/agency";
+  private static final String VALID_URL = "https://diakonie.onlineberatung.net/registration/agency";
   private static final String INVALID_URL = "https://evil.example.com/registration";
 
   @InjectMocks private RegistrationUrlService underTest;

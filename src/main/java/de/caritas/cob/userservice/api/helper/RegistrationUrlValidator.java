@@ -8,12 +8,13 @@ import java.net.URISyntaxException;
  * Validates the optional registration redirect URL. A value is only accepted when it is an absolute
  * {@code https} URL without user-info whose host is exactly {@value #ALLOWED_REGISTRATION_DOMAIN}
  * or a subdomain of it. This rejects look-alike bypasses such as {@code
- * https://diakonie.de.evil.com}, {@code https://evil-diakonie.de}, {@code
- * https://evil.com/diakonie.de} and {@code https://diakonie.de@evil.com}.
+ * https://diakonie.onlineberatung.net.evil.com}, {@code https://evil-diakonie.onlineberatung.net},
+ * {@code https://caritas.onlineberatung.net}, {@code https://evil.com/diakonie.onlineberatung.net}
+ * and {@code https://diakonie.onlineberatung.net@evil.com}.
  */
 public final class RegistrationUrlValidator {
 
-  public static final String ALLOWED_REGISTRATION_DOMAIN = "diakonie.de";
+  public static final String ALLOWED_REGISTRATION_DOMAIN = "diakonie.onlineberatung.net";
 
   private RegistrationUrlValidator() {}
 

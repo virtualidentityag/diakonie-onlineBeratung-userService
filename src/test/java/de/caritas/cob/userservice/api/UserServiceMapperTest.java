@@ -62,7 +62,7 @@ class UserServiceMapperTest {
             "{\"initialEnquiryNotificationEnabled\":false,\"newChatMessageNotificationEnabled\":true,\"reassignmentNotificationEnabled\":true,\"appointmentNotificationEnabled\":true}");
   }
 
-  private static final String VALID_URL = "https://www.diakonie.de/registration/max";
+  private static final String VALID_URL = "https://diakonie.onlineberatung.net/registration/max";
 
   @Test
   void consultantOf_Should_setRegistrationUrlAndAddedDate_When_urlIsValid() {

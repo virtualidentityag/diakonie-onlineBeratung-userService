@@ -87,13 +87,13 @@ class AgencyServiceTest {
     when(agencyServiceApiControllerFactory.createControllerApi()).thenReturn(agencyControllerApi);
 
     this.agencyService.setAgencyRegistrationUrl(
-        98L, "https://www.diakonie.de/registration/agency", "consultant-uuid");
+        98L, "https://diakonie.onlineberatung.net/registration/agency", "consultant-uuid");
 
     var captor = org.mockito.ArgumentCaptor.forClass(RegistrationUrlDTO.class);
     verify(agencyControllerApi)
         .setAgencyRegistrationUrl(org.mockito.ArgumentMatchers.eq(98L), captor.capture());
     assertThat(captor.getValue().getRegistrationUrl())
-        .isEqualTo("https://www.diakonie.de/registration/agency");
+        .isEqualTo("https://diakonie.onlineberatung.net/registration/agency");
     assertThat(captor.getValue().getAddedBy()).isEqualTo("consultant-uuid");
   }
 
